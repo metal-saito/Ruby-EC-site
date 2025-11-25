@@ -1,0 +1,80 @@
+<%#--------------------------------------------------------------
+  # カートのパネルと通知、チェックアウトダイアログ。
+  # 画面ごとに重複しないよう共通化しています。
+  #-------------------------------------------------------------%>
+<div class="pointer-events-none fixed inset-x-0 top-24 z-50 flex justify-center px-6" data-cart-target="notifications" hidden></div>
+
+<div class="pointer-events-none fixed right-6 top-28 z-40 w-full max-w-md transform transition duration-300 ease-out translate-x-full opacity-0" data-cart-target="panel" data-state="closed">
+  <div class="pointer-events-auto rounded-3xl border border-white/10 bg-slate-900/90 p-6 shadow-2xl shadow-indigo-900/30 backdrop-blur">
+    <div class="flex items-start justify-between">
+      <div>
+        <p class="text-xs uppercase tracking-[0.35em] text-slate-400">Inside your cart</p>
+        <h2 class="text-lg font-semibold text-white">選んだアイテム</h2>
+      </div>
+      <button type="button" class="rounded-full bg-white/10 px-3 py-1 text-xs text-slate-200 transition hover:bg-white/20" data-action="click->cart#closePanel">
+        閉じる
+      </button>
+    </div>
+
+    <div class="mt-6 flex flex-col gap-4" data-cart-target="list"></div>
+
+    <div class="mt-8 rounded-2xl border border-dashed border-white/15 p-6 text-center text-sm text-slate-400" data-cart-target="empty">
+      カートに商品が追加されるとこちらに表示されます。
+    </div>
+
+    <div class="mt-8 flex items-center justify-between text-sm">
+      <span class="text-slate-400">小計</span>
+      <span class="text-lg font-semibold text-white" data-cart-target="total">¥0</span>
+    </div>
+
+    <button type="button" class="mt-5 w-full rounded-full bg-indigo-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/50 transition hover:bg-indigo-400 disabled:cursor-not-allowed disabled:bg-slate-700/70" data-cart-target="checkoutButton" data-action="click->cart#openCheckout" disabled>
+      ご購入手続きへ
+    </button>
+  </div>
+</div>
+
+<dialog data-cart-target="dialog" class="max-w-lg rounded-[2rem] border border-white/10 bg-slate-900/95 text-slate-100 backdrop:bg-slate-950/70">
+  <form method="dialog" data-cart-target="form" data-action="submit->cart#submitOrder" class="space-y-6 p-8">
+    <header class="flex items-start justify-between gap-4">
+      <div>
+        <p class="text-xs uppercase tracking-[0.4em] text-slate-400">Checkout</p>
+        <h2 class="text-xl font-semibold text-white">ご購入者さま情報</h2>
+      </div>
+      <button type="button" class="rounded-full bg-white/10 px-3 py-1 text-xs text-slate-300 transition hover:bg-white/20" data-action="click->cart#closeCheckout">
+        閉じる
+      </button>
+    </header>
+
+    <div class="space-y-5">
+      <label class="flex flex-col gap-2 text-sm">
+        <span class="text-slate-300">お名前 <span class="text-rose-300">*</span></span>
+        <input type="text" name="customer_name" class="w-full rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-base text-white placeholder:text-slate-500 focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40" placeholder="例）山田 光" required>
+      </label>
+      <label class="flex flex-col gap-2 text-sm">
+        <span class="text-slate-300">メールアドレス <span class="text-rose-300">*</span></span>
+        <input type="email" name="customer_email" class="w-full rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-base text-white placeholder:text-slate-500 focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40" placeholder="you@example.com" required>
+      </label>
+      <label class="flex flex-col gap-2 text-sm">
+        <span class="text-slate-300">ご要望・備考</span>
+        <textarea name="customer_notes" rows="4" class="w-full rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-base text-white placeholder:text-slate-500 focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40" placeholder="配送に関するご希望などがあればご記入ください"></textarea>
+      </label>
+    </div>
+
+    <div class="rounded-2xl bg-white/5 p-5 text-sm text-slate-200">
+      <div class="flex items-center justify-between">
+        <span>合計</span>
+        <span class="text-lg font-semibold text-white" data-cart-target="total">¥0</span>
+      </div>
+      <p class="mt-2 text-xs leading-relaxed text-slate-400">お支払いは架空のデモのため実際には処理されません。データは確認用に保存されます。</p>
+    </div>
+
+    <div class="flex flex-col gap-3 sm:flex-row sm:justify-end">
+      <button type="button" class="rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-white/40" data-action="click->cart#closeCheckout">
+        キャンセル
+      </button>
+      <button type="submit" class="rounded-full bg-indigo-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/40 transition hover:bg-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:ring-offset-2 focus:ring-offset-slate-900" data-cart-target="submitButton">
+        注文を確定する
+      </button>
+    </div>
+  </form>
+</dialog>

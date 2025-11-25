@@ -1,0 +1,32 @@
+aurora:
+  name: "Aurora ノイズキャンセリングヘッドホン"
+  slug: "aurora-headphones-fixture"
+  category: "Audio"
+  short_description: "没入感あるスタジオクオリティのサウンド"
+  description: "アルミニウムフレームとメモリーフォームイヤーパッドで長時間の装着でも快適。二層構造のドライバーが音の奥行きを再現します。"
+  price_cents: 3280000
+  stock: 12
+  status: active
+  thumbnail: "products/aurora_headphones.jpg"
+
+halo_watch:
+  name: "Halo スマートウォッチ"
+  slug: "halo-watch-fixture"
+  category: "Wearable"
+  short_description: "医療グレードセンサーで 24 時間の体調管理"
+  description: "サファイアクリスタルとセラミックケースを採用し、睡眠、血中酸素、ストレスレベルを一括測定。無接点充電で 10 日間稼働します。"
+  price_cents: 4600000
+  stock: 0
+  status: draft
+  thumbnail: "products/halo_watch.jpg"
+
+ripple_kettle:
+  name: "Ripple デザイナーズケトル"
+  slug: "ripple-kettle-fixture"
+  category: "Kitchen"
+  short_description: "1℃ 単位で温度管理ができる美しいケトル"
+  description: "波紋をモチーフにしたステンレスボディと握りやすいハンドル。蒸気センサーが適温を知らせ、コーヒー抽出にも最適です。"
+  price_cents: 1480000
+  stock: 30
+  status: active
+  thumbnail: "products/ripple_kettle.jpg"

@@ -1,0 +1,66 @@
+<% content_for :title, "#{@product.name} | Luxe Market" %>
+
+<div class="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-slate-100" data-controller="cart" data-cart-submit-url-value="<%= api_v1_orders_path %>">
+  <%= render "shared/header", nav_links: [["商品一覧", root_path(anchor: "catalog")]] %>
+
+  <main class="mx-auto max-w-6xl px-6 pb-24 pt-32 sm:pt-36">
+    <section class="grid gap-12 lg:grid-cols-[1.15fr,0.85fr] lg:items-center">
+      <div class="relative">
+        <div class="absolute -inset-6 rounded-[3rem] bg-gradient-to-br from-indigo-500/20 via-sky-400/20 to-fuchsia-400/10 blur-3xl"></div>
+        <div class="relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-white/5 shadow-2xl shadow-indigo-900/40">
+          <%= image_tag @product.thumbnail, alt: @product.name, class: "w-full object-cover" %>
+        </div>
+      </div>
+
+      <div class="space-y-6">
+        <div class="flex flex-wrap items-center gap-3 text-sm text-slate-200">
+          <span class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold <%= category_badge_class(@product.category) %>">
+            <span class="h-1.5 w-1.5 rounded-full bg-current"></span>
+            <%= @product.category %>
+          </span>
+          <span class="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-white/90"><%= product_status_label(@product) %></span>
+          <span class="text-xs uppercase tracking-[0.45em] text-slate-400">残り <%= @product.stock %> 点</span>
+        </div>
+
+        <h1 class="text-4xl font-semibold tracking-tight text-white sm:text-5xl"><%= @product.name %></h1>
+        <p class="text-lg leading-relaxed text-slate-300"><%= @product.short_description %></p>
+
+        <div class="rounded-3xl bg-white/5 p-6 text-sm leading-relaxed text-slate-200">
+          <%= simple_format(@product.description, {}, wrapper_tag: "p") %>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6">
+          <div>
+            <p class="text-xs uppercase tracking-[0.4em] text-slate-400">Price</p>
+            <p class="text-3xl font-semibold text-white"><%= @product.formatted_price %></p>
+          </div>
+          <% if @product.stock.positive? %>
+            <button type="button" class="inline-flex items-center gap-3 rounded-full bg-indigo-500 px-8 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/40 transition hover:bg-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:ring-offset-2 focus:ring-offset-slate-900" data-action="click->cart#addItem" data-product-id="<%= @product.id %>" data-product-name="<%= @product.name %>" data-product-price-cents="<%= @product.price_cents %>" data-product-stock="<%= @product.stock %>" data-product-thumbnail="<%= image_path(@product.thumbnail) %>">
+              カートに追加
+            </button>
+          <% else %>
+            <span class="rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-slate-400">SOLD OUT</span>
+          <% end %>
+          <%= link_to "一覧に戻る", root_path(anchor: "catalog"), class: "text-sm font-medium text-indigo-200 transition hover:text-indigo-100" %>
+        </div>
+      </div>
+    </section>
+
+    <% if @recommended_products.any? %>
+      <section class="mt-24 space-y-8">
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="text-xs uppercase tracking-[0.4em] text-slate-400">You may also like</p>
+            <h2 class="text-2xl font-semibold text-white">おすすめの組み合わせ</h2>
+          </div>
+          <p class="max-w-md text-sm text-slate-300">シームレスに暮らしへ馴染む 3 つのアイテムをレコメンドしました。相性の良いカテゴリーからセレクトしています。</p>
+        </div>
+        <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <%= render partial: "product_card", collection: @recommended_products, as: :product %>
+        </div>
+      </section>
+    <% end %>
+  </main>
+
+  <%= render "shared/cart_ui" %>
+</div>

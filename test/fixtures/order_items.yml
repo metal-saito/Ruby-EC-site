@@ -1,0 +1,17 @@
+pending_aurora:
+  order: pending
+  product: aurora
+  quantity: 1
+  unit_price_cents: 3280000
+
+completed_aurora:
+  order: completed
+  product: aurora
+  quantity: 1
+  unit_price_cents: 3280000
+
+completed_ripple:
+  order: completed
+  product: ripple_kettle
+  quantity: 2
+  unit_price_cents: 1480000

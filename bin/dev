@@ -1,0 +1,16 @@
+#!/usr/bin/env sh
+
+set -e
+
+USER_GEM_BIN="$(ruby -e 'require "rubygems"; print Gem.user_dir')/bin"
+export PATH="$USER_GEM_BIN:$PATH"
+
+if ! command -v foreman >/dev/null 2>&1; then
+  echo "Installing foreman into user gem directory..."
+  gem install --user-install foreman >/dev/null
+fi
+
+# Default to port 3000 if not specified
+export PORT="${PORT:-3000}"
+
+exec foreman start -f Procfile.dev --env /dev/null "$@"

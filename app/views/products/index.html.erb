@@ -1,0 +1,147 @@
+<% content_for :title, "Luxe Market | 感性を刺激するスタイリッシュな EC 体験" %>
+
+<div class="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-slate-100" data-controller="cart" data-cart-submit-url-value="<%= api_v1_orders_path %>">
+  <%= render "shared/header", nav_links: [
+        ["注目アイテム", "#featured"],
+        ["カタログ", "#catalog"],
+        ["お問い合わせ", "#contact"]
+      ] %>
+
+  <main class="mx-auto max-w-7xl px-6 pb-28 pt-32 sm:pt-36">
+    <section class="grid gap-12 lg:grid-cols-[1.25fr,1fr] lg:items-center">
+      <div class="space-y-6">
+        <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.35em] text-emerald-200 shadow-lg shadow-emerald-500/30">
+          New Luxury
+        </span>
+        <h1 class="text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+          生活の質を磨き上げる、
+          <span class="bg-gradient-to-r from-indigo-200 via-sky-200 to-emerald-200 bg-clip-text text-transparent">コンセプトプロダクト専門店</span>
+        </h1>
+        <p class="text-lg leading-relaxed text-slate-300">
+          「Luxe Market」は、クラフトマンシップと最新テクノロジーが共存するアイテムだけを厳選したオンラインストアです。
+          職人の手仕事、持続可能な素材、ミニマルデザインを備えたプロダクトを、日本語のガイドと丁寧なサポートでお届けします。
+        </p>
+        <ul class="grid gap-4 text-sm text-slate-200 sm:grid-cols-2">
+          <li class="flex items-center gap-3 rounded-2xl bg-white/5 px-4 py-3">
+            <span class="grid h-9 w-9 place-items-center rounded-xl bg-indigo-500/20 text-indigo-200">01</span>
+            デザイン性と機能性を両立した独自セレクション
+          </li>
+          <li class="flex items-center gap-3 rounded-2xl bg-white/5 px-4 py-3">
+            <span class="grid h-9 w-9 place-items-center rounded-xl bg-sky-500/20 text-sky-200">02</span>
+            在庫連動型カートでスムーズな購入体験
+          </li>
+          <li class="flex items-center gap-3 rounded-2xl bg-white/5 px-4 py-3">
+            <span class="grid h-9 w-9 place-items-center rounded-xl bg-emerald-500/20 text-emerald-200">03</span>
+            アクセサリーからウォッチまで幅広いカテゴリー
+          </li>
+          <li class="flex items-center gap-3 rounded-2xl bg-white/5 px-4 py-3">
+            <span class="grid h-9 w-9 place-items-center rounded-xl bg-amber-500/20 text-amber-200">04</span>
+            注文受付後はリアルタイムで在庫を調整
+          </li>
+        </ul>
+        <div class="flex flex-wrap items-center gap-4 pt-4">
+          <a href="#catalog" class="inline-flex items-center gap-2 rounded-full bg-indigo-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/40 transition hover:bg-indigo-400">
+            カタログを見る
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </a>
+          <button type="button" data-action="click->cart#togglePanel" class="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-slate-200 transition hover:border-white/40">
+            カートを確認
+          </button>
+          <p class="text-xs uppercase tracking-[0.45em] text-slate-500">
+            Shipping Worldwide
+          </p>
+        </div>
+      </div>
+
+      <% if @featured_products.present? %>
+        <% featured = @featured_products.first %>
+        <div class="relative">
+          <div class="absolute -inset-6 rounded-[3rem] bg-gradient-to-br from-indigo-500/20 via-sky-400/10 to-emerald-400/20 blur-3xl"></div>
+          <div class="relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-white/5 shadow-2xl shadow-indigo-900/40">
+            <%= image_tag featured.thumbnail, alt: featured.name, class: "h-full w-full object-cover" %>
+            <div class="absolute bottom-0 left-0 right-0 space-y-2 bg-gradient-to-t from-slate-950/90 via-slate-950/60 to-transparent p-6">
+              <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-slate-200">
+                Featured
+              </span>
+              <h2 class="text-2xl font-semibold text-white"><%= featured.name %></h2>
+              <p class="text-sm text-slate-300"><%= featured.short_description %></p>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </section>
+
+    <section id="featured" class="mt-24 space-y-6">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-xs uppercase tracking-[0.4em] text-slate-400">Highlights</p>
+          <h2 class="text-3xl font-semibold text-white">注目のアイテム</h2>
+        </div>
+        <p class="max-w-xl text-sm leading-relaxed text-slate-300">
+          ハイエンドな素材づかいと柔らかな光・音体験を大切にするプロダクトを中心に、生活空間をアップデートする 4 品をピックアップしました。
+        </p>
+      </div>
+      <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <%= render partial: "product_card", collection: @featured_products, as: :product, locals: { featured: true } %>
+      </div>
+    </section>
+
+    <section id="catalog" class="mt-28 space-y-20">
+      <% @products_by_category.each do |category, products| %>
+        <div>
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p class="text-xs uppercase tracking-[0.4em] text-slate-500"><%= category %></p>
+              <h3 class="text-2xl font-semibold text-white"><%= category_tagline(category) %></h3>
+            </div>
+            <p class="max-w-lg text-sm leading-relaxed text-slate-400">
+              <%= products.first.description.truncate(90) %>
+            </p>
+          </div>
+          <div class="mt-8 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+            <%= render partial: "product_card", collection: products, as: :product %>
+          </div>
+        </div>
+      <% end %>
+    </section>
+
+    <section id="contact" class="mt-32 rounded-[3rem] border border-white/10 bg-white/5 p-10 shadow-2xl shadow-indigo-900/40 backdrop-blur">
+      <div class="grid gap-10 lg:grid-cols-[1.1fr,0.9fr] lg:items-center">
+        <div class="space-y-4">
+          <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.35em] text-slate-300">
+            Concierge
+          </span>
+          <h2 class="text-3xl font-semibold text-white">パーソナルスタイリングのご相談</h2>
+          <p class="text-sm leading-relaxed text-slate-300">
+            スタッフがメールで用途やライフスタイルをヒアリングし、ぴったりの組み合わせをご提案します。お気軽にお問い合わせください。
+          </p>
+          <ul class="space-y-2 text-sm text-slate-200">
+            <li>📞 0120-000-000 （10:00-18:00 / 土日祝休）</li>
+            <li>✉️ concierge@luxe-market.example</li>
+          </ul>
+        </div>
+        <form class="space-y-4" aria-label="お問い合わせフォーム（送信はダミーです）">
+          <label class="flex flex-col gap-2 text-sm">
+            <span class="text-slate-200">お名前</span>
+            <input type="text" placeholder="山田 光" class="w-full rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-white placeholder:text-slate-500 focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+          </label>
+          <label class="flex flex-col gap-2 text-sm">
+            <span class="text-slate-200">メールアドレス</span>
+            <input type="email" placeholder="you@example.com" class="w-full rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-white placeholder:text-slate-500 focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+          </label>
+          <label class="flex flex-col gap-2 text-sm">
+            <span class="text-slate-200">お問い合わせ内容</span>
+            <textarea rows="4" placeholder="気になっている商品の組み合わせを教えてください" class="w-full rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-white placeholder:text-slate-500 focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"></textarea>
+          </label>
+          <button type="button" class="w-full rounded-full bg-indigo-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/40 transition hover:bg-indigo-400">
+            送信する（デモ）
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <%= render "shared/cart_ui" %>
+</div>

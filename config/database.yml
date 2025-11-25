@@ -1,0 +1,27 @@
+# MySQL 接続設定。環境変数経由で安全に切り替えられるよう配慮しています。
+default: &default
+  adapter: mysql2
+  encoding: utf8mb4
+  collation: utf8mb4_general_ci
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
+  username: <%= ENV.fetch("MYSQL_USERNAME", "root") %>
+  password: <%= ENV.fetch("MYSQL_PASSWORD", "") %>
+  host: <%= ENV.fetch("MYSQL_HOST", "127.0.0.1") %>
+  port: <%= ENV.fetch("MYSQL_PORT", 3306) %>
+  variables:
+    time_zone: <%= ENV.fetch("MYSQL_TIMEZONE", "+00:00") %>
+
+development:
+  <<: *default
+  database: luxe_market_development
+
+# テスト用データベースは開発用とは分けて用意します。
+test:
+  <<: *default
+  database: luxe_market_test
+
+# 本番は DATABASE_URL もしくは下記環境変数で構成する想定です。
+production:
+  <<: *default
+  database: <%= ENV.fetch("MYSQL_DATABASE", "luxe_market_production") %>
+  url: <%= ENV["DATABASE_URL"] unless ENV["DATABASE_URL"].to_s.empty? %>

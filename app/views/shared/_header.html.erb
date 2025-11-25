@@ -1,0 +1,53 @@
+<%#--------------------------------------------------------------
+  # 共通ヘッダー。ナビゲーションとカートトグルボタンをまとめています。
+  # nav_links には [label, url] もしくは { label:, url: } を渡します。
+  #-------------------------------------------------------------%>
+<%
+  nav_links = Array(local_assigns.fetch(:nav_links, []))
+  prepared_links = nav_links.each_with_object([]) do |entry, acc|
+    case entry
+    when Array
+      label, url, options = entry
+      next if label.blank? || url.blank?
+      acc << { label:, url:, options: options || {} }
+    when Hash
+      label = entry[:label]
+      url = entry[:url]
+      next if label.blank? || url.blank?
+      acc << { label:, url:, options: entry[:options] || {} }
+    end
+  end
+%>
+
+<header class="fixed inset-x-0 top-0 z-40 border-b border-white/5 bg-slate-950/80 shadow-xl shadow-indigo-950/30 backdrop-blur">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+    <%= link_to root_path, class: "flex items-center gap-3 text-white", data: { turbo: true } do %>
+      <span class="grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-indigo-400 via-indigo-300 to-sky-300 text-lg font-semibold text-slate-950 shadow-lg shadow-indigo-500/40">
+        Lx
+      </span>
+      <div class="flex flex-col text-left">
+        <span class="text-sm uppercase tracking-[0.45em] text-slate-400">Luxe Market</span>
+        <span class="text-base font-semibold tracking-tight text-white">未来志向のプロダクトを日常に</span>
+      </div>
+    <% end %>
+
+    <% if prepared_links.present? %>
+      <nav class="hidden items-center gap-6 text-sm text-slate-300 md:flex">
+        <% prepared_links.each do |entry| %>
+          <%= link_to entry[:label], entry[:url], { class: "transition hover:text-white" }.merge(entry[:options]) %>
+        <% end %>
+      </nav>
+    <% end %>
+
+    <div class="flex items-center gap-4">
+      <div class="hidden text-right text-xs text-slate-300 sm:block">
+        <p class="tracking-[0.4em]">TOTAL</p>
+        <p class="text-sm font-semibold text-white" data-cart-target="total">¥0</p>
+      </div>
+      <button type="button" data-action="click->cart#togglePanel" class="relative inline-flex items-center gap-3 rounded-full bg-indigo-500/90 px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-indigo-500/40 transition hover:bg-indigo-400/90 focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:ring-offset-2 focus:ring-offset-slate-900">
+        <span class="uppercase tracking-[0.35em]">Cart</span>
+        <span class="grid h-7 w-12 place-items-center rounded-full bg-white/15 text-sm font-semibold" data-cart-target="count">0</span>
+      </button>
+    </div>
+  </div>
+</header>

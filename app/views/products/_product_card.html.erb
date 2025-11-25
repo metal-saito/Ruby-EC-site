@@ -1,0 +1,71 @@
+<%#--------------------------------------------------------------
+  # 商品カード。featured フラグでピックアップ表示を強調します。
+  #-------------------------------------------------------------%>
+<%
+  featured = local_assigns.fetch(:featured, false)
+  card_classes = [
+    "group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-6 shadow-xl shadow-indigo-900/30 backdrop-blur transition",
+    "hover:border-white/40 hover:bg-white/10"
+  ]
+  if featured
+    card_classes << "border-white/30 bg-white/10 hover:border-white/60"
+  end
+%>
+
+<article class="<%= card_classes.join(' ') %>">
+  <div class="relative overflow-hidden rounded-2xl">
+    <%= image_tag product.thumbnail, alt: product.name, loading: "lazy", class: "aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105" %>
+    <% if featured %>
+      <span class="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-indigo-500 via-sky-400 to-emerald-300 px-3 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-indigo-950 shadow-lg shadow-indigo-500/40">
+        Pick
+      </span>
+    <% end %>
+  </div>
+
+  <div class="mt-4 flex items-center justify-between text-sm">
+    <span class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium <%= category_badge_class(product.category) %>">
+      <span class="h-1.5 w-1.5 rounded-full bg-current"></span>
+      <%= product.category %>
+    </span>
+    <span class="text-lg font-semibold text-white"><%= product.formatted_price %></span>
+  </div>
+
+  <h3 class="mt-3 text-xl font-semibold tracking-tight text-white">
+    <%= link_to product.name, product_path(product), class: "focus:outline-none focus-visible:rounded focus-visible:ring-2 focus-visible:ring-indigo-300" %>
+  </h3>
+
+  <p class="mt-2 text-sm leading-relaxed text-slate-300">
+    <%= product.short_description %>
+  </p>
+
+  <div class="mt-5 flex items-center justify-between text-xs text-slate-400">
+    <span class="uppercase tracking-[0.35em]">残り <%= product.stock %> 点</span>
+    <span class="rounded-full bg-white/10 px-3 py-1 font-semibold text-white/90"><%= product_status_label(product) %></span>
+  </div>
+
+  <div class="mt-5 flex items-center justify-between">
+    <%= link_to "詳細を見る", product_path(product), class: "text-sm font-medium text-indigo-200 transition hover:text-indigo-100" %>
+
+    <% if product.stock.positive? %>
+      <button type="button"
+        class="group/button inline-flex items-center gap-2 rounded-full bg-indigo-500 px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-indigo-500/50 transition hover:bg-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:ring-offset-2 focus:ring-offset-slate-900"
+        data-action="click->cart#addItem"
+        data-product-id="<%= product.id %>"
+        data-product-name="<%= product.name %>"
+        data-product-price-cents="<%= product.price_cents %>"
+        data-product-stock="<%= product.stock %>"
+        data-product-thumbnail="<%= image_path(product.thumbnail) %>">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M3 3h2l1.68 8.39a2 2 0 0 0 2 1.61h7.66a2 2 0 0 0 2-1.61L19 7H6" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="9" cy="20" r="1"></circle>
+          <circle cx="17" cy="20" r="1"></circle>
+        </svg>
+        カートに追加
+      </button>
+    <% else %>
+      <span class="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2 text-sm font-semibold text-slate-400">
+        SOLD OUT
+      </span>
+    <% end %>
+  </div>
+</article>

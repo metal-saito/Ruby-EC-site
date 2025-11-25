@@ -1,0 +1,15 @@
+pending:
+  order_number: "ORD-PENDING"
+  customer_name: "仮 予約"
+  customer_email: "pending@example.com"
+  status: pending
+  total_cents: 0
+  notes: "ストアフロント確認用のダミー注文です。"
+
+completed:
+  order_number: "ORD-COMPLETE"
+  customer_name: "スタイル 佐藤"
+  customer_email: "complete@example.com"
+  status: paid
+  total_cents: 6240000
+  notes: "ギフトラッピング希望"
